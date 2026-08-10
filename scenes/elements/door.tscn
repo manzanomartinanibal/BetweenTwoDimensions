@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b2i4x217yrupb"]
+
+[ext_resource type="Script" uid="uid://ch3lj0up4t5cp" path="res://scenes/elements/door.gd" id="1_02i0t"]
+[ext_resource type="PackedScene" uid="uid://bvb8e0m0vbt20" path="res://assets/kenney_platformer-kit/Models/FBX format/door-open.fbx" id="1_2xcpy"]
+[ext_resource type="Texture2D" uid="uid://bjyokbk5nhujs" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/door_closed.png" id="2_r8hfh"]
+[ext_resource type="Texture2D" uid="uid://bmocpw5t4n4bh" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/door_closed_top.png" id="3_02i0t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tkgit"]
+cull_mode = 2
+albedo_texture = ExtResource("2_r8hfh")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cc1ym"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("3_02i0t")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_02i0t"]
+size = Vector3(0.6, 1, 0.2)
+
+[node name="Door" type="Node3D" unique_id=361675268]
+script = ExtResource("1_02i0t")
+
+[node name="door-open" parent="." unique_id=1876863193 instance=ExtResource("1_2xcpy")]
+
+[node name="door" type="Node3D" parent="." unique_id=708871759]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="door" unique_id=842490897]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, -0.25, 0, 0.25, -1.0927847e-08, 0, 0.26, 0)
+material_override = SubResource("StandardMaterial3D_tkgit")
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="door" unique_id=1271362033]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, -0.25, 0, 0.25, -1.0927847e-08, 0, 0.7472059, 2.1296447e-08)
+material_override = SubResource("StandardMaterial3D_cc1ym")
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=56929200]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=95937995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_02i0t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=278224884]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1885451177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_02i0t")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="door-open"]

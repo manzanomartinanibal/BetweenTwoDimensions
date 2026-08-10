@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://2r62he4k8g2j"]
+
+[ext_resource type="Script" uid="uid://dc43gef8eeq7a" path="res://scenes/game_scene/endofdemo.gd" id="1_5vdin"]
+[ext_resource type="Texture2D" uid="uid://c5ryo63besv88" path="res://assets/sprites/Diseño sin título (1).png" id="1_vgatg"]
+[ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="2_vgatg"]
+[ext_resource type="FontFile" uid="uid://47mi83r6pi4m" path="res://assets/fonts/LilitaOne-Regular.ttf" id="3_eqjvc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0sbc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.428961, 0.730226, 0.50528, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.298858, 0.546296, 0.363635, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_krvwn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.298858, 0.546296, 0.363635, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.234842, 0.443383, 0.289887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gfyr3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.234842, 0.443383, 0.289887, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.234842, 0.443383, 0.289887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tytr8"]
+bg_color = Color(0.191138, 0.370484, 0.238651, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.115392, 0.241196, 0.148848, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 15.0
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wsakr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.428961, 0.730226, 0.50528, 1)
+border_width_right = 2
+border_color = Color(0.298858, 0.546296, 0.363635, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ngrn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.298858, 0.546296, 0.363635, 1)
+border_width_right = 2
+border_color = Color(0.234842, 0.443383, 0.289887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0g5m"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.234842, 0.443383, 0.289887, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.234842, 0.443383, 0.289887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="Theme" id="Theme_5vdin"]
+default_font = ExtResource("3_eqjvc")
+default_font_size = 24
+Button/styles/hover = SubResource("StyleBoxFlat_g0sbc")
+Button/styles/normal = SubResource("StyleBoxFlat_krvwn")
+Button/styles/pressed = SubResource("StyleBoxFlat_gfyr3")
+Panel/styles/panel = SubResource("StyleBoxFlat_tytr8")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_tytr8")
+TabContainer/styles/panel = SubResource("StyleBoxFlat_tytr8")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_wsakr")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_1ngrn")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_q0g5m")
+
+[node name="EndofDemo" type="Control" unique_id=260518271]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5vdin")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=1070269090]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TextureRect" type="TextureRect" parent="AspectRatioContainer" unique_id=1143647872]
+custom_maximum_size = Vector2(1280, 720)
+layout_mode = 2
+texture = ExtResource("1_vgatg")
+stretch_mode = 5
+
+[node name="OverlaidWindow" parent="AspectRatioContainer" unique_id=343706911 instance=ExtResource("2_vgatg")]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+theme = SubResource("Theme_5vdin")
+theme_type_variation = &"1"
+exclusive = false
+ignore_siblings = false
+update_content = true
+title = "You have reached the end of the DEMO!"
+close_button_text = "Back to main menu"
+
+[connection signal="closed" from="AspectRatioContainer/OverlaidWindow" to="." method="_on_overlaid_window_closed"]

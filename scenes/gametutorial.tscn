@@ -1,0 +1,443 @@
+[gd_scene format=3 uid="uid://ch2wps0cdjx23"]
+
+[ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1_0lgfh"]
+[ext_resource type="FontFile" uid="uid://cbmmnva1jm6os" path="res://assets/fonts/Super Bouncer.ttf" id="2_1q00y"]
+[ext_resource type="Texture2D" uid="uid://4huvjui5fn8m" path="res://assets/sprites/tutorial.png" id="2_e7f0u"]
+[ext_resource type="Script" uid="uid://dgeii2ojj0hsy" path="res://scenes/tutorialinputs.gd" id="4_sqaks"]
+[ext_resource type="FontFile" uid="uid://47mi83r6pi4m" path="res://assets/fonts/LilitaOne-Regular.ttf" id="5_iofd8"]
+[ext_resource type="Texture2D" uid="uid://d00ghxgwrqb6r" path="res://assets/sprites/flat-arrow-scaled.png" id="6_0tjky"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n4y2n"]
+font = ExtResource("2_1q00y")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_1q00y"]
+font = ExtResource("2_1q00y")
+font_size = 35
+outline_size = 6
+outline_color = Color(0.5254902, 0.8117647, 0.6117647, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.44705883)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0tjky"]
+font = ExtResource("5_iofd8")
+font_size = 30
+outline_color = Color(0.5254902, 0.8117647, 0.6117647, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.44705883)
+shadow_offset = Vector2(2, 2)
+
+[node name="OverlaidWindow" unique_id=343706911 instance=ExtResource("1_0lgfh")]
+process_mode = 3
+pauses_game = true
+ignore_siblings = false
+
+[node name="TitleLabel" parent="ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1788474031) index="0" unique_id=1049966061]
+text = "TUTORIAL"
+label_settings = SubResource("LabelSettings_n4y2n")
+
+[node name="DescriptionLabel" parent="ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(590613964) index="0" unique_id=617407155]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(590613964) index="1" unique_id=913529707]
+custom_minimum_size = Vector2(950, 0)
+layout_mode = 2
+texture = ExtResource("2_e7f0u")
+expand_mode = 5
+
+[node name="Control" type="Control" parent="ContentContainer/BoxContainer/BodyMargin" parent_id_path=PackedInt32Array(590613964) index="2" unique_id=194061500 node_paths=PackedStringArray("labels")]
+layout_mode = 2
+script = ExtResource("4_sqaks")
+labels = [NodePath("camera_right"), NodePath("camera_left"), NodePath("switch_dimension"), NodePath("left_2d"), NodePath("right_2d"), NodePath("jump_2d"), NodePath("jump_3d"), NodePath("right_3d"), NodePath("left_3d"), NodePath("up_3d"), NodePath("down_3d")]
+
+[node name="Label" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="0" unique_id=976882629]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 199.5
+offset_top = 15.879999
+offset_right = -655.4001
+offset_bottom = -446.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "3D"
+label_settings = SubResource("LabelSettings_1q00y")
+horizontal_alignment = 1
+
+[node name="camera_right" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="1" unique_id=2014754560]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 312.5
+offset_top = 15.879999
+offset_right = -542.4001
+offset_bottom = -446.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="camera_left" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="2" unique_id=1104330605]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 82.5
+offset_top = 15.879999
+offset_right = -772.4001
+offset_bottom = -446.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="3" unique_id=307036304]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 537.5
+offset_top = 15.879999
+offset_right = -317.4001
+offset_bottom = -446.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "3D"
+label_settings = SubResource("LabelSettings_1q00y")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="4" unique_id=1087036310]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 765.5
+offset_top = 15.879999
+offset_right = -89.400085
+offset_bottom = -446.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "2D"
+label_settings = SubResource("LabelSettings_1q00y")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="5" unique_id=209164802]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 199.5
+offset_top = 299.88
+offset_right = -655.4001
+offset_bottom = -162.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "2D"
+label_settings = SubResource("LabelSettings_1q00y")
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="6" unique_id=366794714]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 656.5
+offset_top = 299.88
+offset_right = -198.40009
+offset_bottom = -162.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "3D"
+label_settings = SubResource("LabelSettings_1q00y")
+horizontal_alignment = 1
+
+[node name="switch_dimension" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="7" unique_id=1656129131]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 647.5
+offset_top = 15.879999
+offset_right = -195.40009
+offset_bottom = -446.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="left_2d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="8" unique_id=2075399010]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 30.499998
+offset_top = 299.88
+offset_right = -812.4001
+offset_bottom = -162.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="right_2d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="9" unique_id=2032573259]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 124.5
+offset_top = 299.88
+offset_right = -718.4001
+offset_bottom = -162.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="jump_2d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="10" unique_id=1755257171]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 298.5
+offset_top = 299.88
+offset_right = -544.4001
+offset_bottom = -162.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="jump_3d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="11" unique_id=1650745026]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 748.5
+offset_top = 299.88
+offset_right = -94.400085
+offset_bottom = -162.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="left_3d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="12" unique_id=797103224]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 487.5
+offset_top = 284.88
+offset_right = -355.4001
+offset_bottom = -177.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="right_3d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="13" unique_id=187558726]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 591.5
+offset_top = 284.88
+offset_right = -251.40009
+offset_bottom = -177.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="down_3d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="14" unique_id=483092610]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 541.5
+offset_top = 316.88
+offset_right = -301.4001
+offset_bottom = -145.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="up_3d" type="Label" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="15" unique_id=1174660694]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.032
+anchor_right = 0.97200006
+anchor_bottom = 0.9710001
+offset_left = 541.5
+offset_top = 257.88
+offset_right = -301.4001
+offset_bottom = -204.48505
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEY"
+label_settings = SubResource("LabelSettings_0tjky")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="16" unique_id=1935732644]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 133.45
+offset_top = 337.02
+offset_right = -727.25
+offset_bottom = -135.95001
+texture = ExtResource("6_0tjky")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="17" unique_id=395294813]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 36.449997
+offset_top = 337.02
+offset_right = -824.25
+offset_bottom = -135.95001
+texture = ExtResource("6_0tjky")
+expand_mode = 2
+flip_h = true
+
+[node name="TextureRect3" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="18" unique_id=1852762086]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 361.45
+offset_top = 337.02
+offset_right = -499.25
+offset_bottom = -135.95001
+rotation = -1.5707964
+texture = ExtResource("6_0tjky")
+expand_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="19" unique_id=2075311210]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 812.45
+offset_top = 337.02
+offset_right = -48.25
+offset_bottom = -135.95001
+rotation = -1.5707964
+texture = ExtResource("6_0tjky")
+expand_mode = 2
+
+[node name="TextureRect5" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="20" unique_id=2136364890]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 557.45
+offset_top = 313.02
+offset_right = -319.28162
+offset_bottom = -172.93292
+rotation = -1.5707964
+texture = ExtResource("6_0tjky")
+expand_mode = 1
+
+[node name="TextureRect6" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="21" unique_id=2114239566]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 557.45
+offset_top = 325.02
+offset_right = -319.28162
+offset_bottom = -160.93292
+rotation = -1.5707964
+texture = ExtResource("6_0tjky")
+expand_mode = 1
+flip_h = true
+
+[node name="TextureRect7" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="22" unique_id=897953094]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 566.45
+offset_top = 299.02
+offset_right = -310.28162
+offset_bottom = -186.93292
+texture = ExtResource("6_0tjky")
+expand_mode = 1
+
+[node name="TextureRect8" type="TextureRect" parent="ContentContainer/BoxContainer/BodyMargin/Control" index="23" unique_id=2026886167]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.029000001
+anchor_top = 0.028
+anchor_right = 0.975
+anchor_bottom = 0.97
+offset_left = 544.45
+offset_top = 299.02
+offset_right = -332.28162
+offset_bottom = -186.93292
+texture = ExtResource("6_0tjky")
+expand_mode = 1
+flip_h = true

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2iga5s7bekw3"]
+
+[ext_resource type="Texture2D" uid="uid://bp3qoldw2f71b" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/key_yellow.png" id="1_lacog"]
+[ext_resource type="Script" uid="uid://xl2fnguibkh3" path="res://scenes/elements/key_2d.gd" id="1_qrsm0"]
+[ext_resource type="Shader" uid="uid://dxh8m1gw47wtq" path="res://resources/shaders/wobble.gdshader" id="2_moyti"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1seuy"]
+shader = ExtResource("2_moyti")
+shader_parameter/amplitude = 0.10000000475
+shader_parameter/speed = 0.050000002375
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 35.0
+height = 102.0
+
+[node name="Key" type="Node2D" unique_id=1853008915]
+script = ExtResource("1_qrsm0")
+
+[node name="KeyYellow" type="Sprite2D" parent="." unique_id=1648869201]
+material = SubResource("ShaderMaterial_1seuy")
+texture = ExtResource("1_lacog")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=395675183]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=681662716]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

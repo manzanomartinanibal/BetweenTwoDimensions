@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ds4er5f7x7yc0"
+path="res://.godot/imported/background_clouds_x_z.png-8e807d9ef621953acbe848918687c2f5.image"
+
+[deps]
+
+source_file="res://assets/cubemap/background_clouds_x_z.png"
+dest_files=["res://.godot/imported/background_clouds_x_z.png-8e807d9ef621953acbe848918687c2f5.image"]
+
+[params]
+

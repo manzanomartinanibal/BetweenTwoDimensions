@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://d12671ynhphr0"]
+
+[ext_resource type="Script" uid="uid://stoin2j0xfg2" path="res://scenes/character/player_3D.gd" id="1_4rnht"]
+[ext_resource type="PackedScene" uid="uid://dqwn2cnyq38v7" path="res://assets/kenney_platformer-kit/Models/GLB format/character-oobi.glb" id="2_bo382"]
+[ext_resource type="ArrayMesh" uid="uid://dvqm2x8tiiu7n" path="res://assets/kenney_platformer-kit/Models/OBJ format/grass.obj" id="3_bo382"]
+[ext_resource type="Shader" uid="uid://drtw12eluhfpx" path="res://resources/shaders/rainbow3d.gdshader" id="3_ruhpc"]
+[ext_resource type="ArrayMesh" uid="uid://dyp5d0hdmim0a" path="res://assets/kenney_platformer-kit/Models/OBJ format/star.obj" id="4_a2e6q"]
+[ext_resource type="Texture2D" uid="uid://qstpelkk81wf" path="res://assets/kenney_platformer-kit/Models/Textures/variation-a.png" id="4_fawtx"]
+[ext_resource type="AudioStream" uid="uid://c1ssc7u0gj5ep" path="res://assets/kenney_interface-sounds/Audio/confirmation_002.ogg" id="5_x4cu5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a2e6q"]
+radius = 0.43411392
+height = 0.9360862
+
+[sub_resource type="Animation" id="Animation_ruhpc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer3D:stream")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles3D2:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("character-oobi2/character-oobi/Skeleton3D/body-mesh:material_overlay")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/4/type = "animation"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("character-oobi2/AnimationPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": PackedStringArray("", "idle"),
+"times": PackedFloat32Array(0, 0.001)
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5p7ig"]
+render_priority = 0
+shader = ExtResource("3_ruhpc")
+shader_parameter/original_color = Color(1, 1, 1, 1)
+shader_parameter/color_texture = ExtResource("4_fawtx")
+
+[sub_resource type="Animation" id="Animation_a2e6q"]
+resource_name = "victory"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer3D:stream")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_x4cu5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles3D2:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "animation"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("character-oobi2/AnimationPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": PackedStringArray("pick-up"),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("character-oobi2/character-oobi/Skeleton3D/body-mesh:material_overlay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_5p7ig"), null]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x4cu5"]
+_data = {
+&"RESET": SubResource("Animation_ruhpc"),
+&"victory": SubResource("Animation_a2e6q")
+}
+
+[node name="Player3D" type="CharacterBody3D" unique_id=1047826593 node_paths=PackedStringArray("animator")]
+script = ExtResource("1_4rnht")
+animator = NodePath("AnimationPlayer")
+
+[node name="character-oobi2" parent="." unique_id=1647319186 instance=ExtResource("2_bo382")]
+
+[node name="Skeleton3D" parent="character-oobi2/character-oobi" parent_id_path=PackedInt32Array(1647319186, 1042941045) index="0" unique_id=1200848739]
+bones/4/rotation = Quaternion(-0.46467984, -0.41472965, -0.43882376, 0.64769256)
+bones/5/rotation = Quaternion(-0.46467984, 0.41472965, 0.43882376, 0.64769256)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=350161962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0073638856, 0.43938762, 0.01462093)
+shape = SubResource("CapsuleShape3D_a2e6q")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=152576406]
+visible = false
+emitting = false
+amount = 4
+lifetime = 0.3
+explosiveness = 0.1
+mesh = ExtResource("3_bo382")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.3
+emission_ring_inner_radius = 0.2
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 3, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="." unique_id=1737633172]
+emitting = false
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.95
+randomness = 1.0
+mesh = ExtResource("4_a2e6q")
+particle_flag_rotate_y = true
+direction = Vector3(0, 1, 0)
+spread = 50.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+angular_velocity_min = 232.94
+angular_velocity_max = 232.94
+angle_min = -90.0
+angle_max = 90.0
+scale_amount_min = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=713035784]
+libraries/ = SubResource("AnimationLibrary_x4cu5")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=946041064]
+
+[editable path="character-oobi2"]

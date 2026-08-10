@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://du5ybmpnrg403"]
+
+[ext_resource type="Script" uid="uid://epn3yc25xtv1" path="res://scenes/levels/level_structure.gd" id="1_7x0ca"]
+[ext_resource type="PackedScene" uid="uid://ew28ysf2v4gw" path="res://scenes/levels/level1.tscn" id="2_qa3dx"]
+[ext_resource type="PackedScene" uid="uid://vtdr1wiefhac" path="res://scenes/levels/level1/level_2d_1_south.tscn" id="3_47jk1"]
+[ext_resource type="PackedScene" uid="uid://cmnry5t0ipl7s" path="res://scenes/levels/level1/level_2d_1_east.tscn" id="4_3vrna"]
+[ext_resource type="Shader" uid="uid://c1svtldw328j8" path="res://resources/shaders/transition.gdshader" id="4_4xbee"]
+[ext_resource type="Texture2D" uid="uid://cgp4tawwl3djl" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/conveyor.png" id="5_4xbee"]
+[ext_resource type="PackedScene" uid="uid://8mm2gmmnrcts" path="res://scenes/levels/level1/level_2d_1_north.tscn" id="5_jyn1i"]
+[ext_resource type="PackedScene" uid="uid://c4ixf7e0nu1gi" path="res://scenes/levels/level1/level_2d_1_west.tscn" id="6_4oixv"]
+[ext_resource type="AudioStream" uid="uid://bfoj7dxpik8ik" path="res://assets/music/Tommaso Croce - roaming around.mp3" id="6_gs6kw"]
+[ext_resource type="FontFile" uid="uid://cbmmnva1jm6os" path="res://assets/fonts/Super Bouncer.ttf" id="9_4ggny"]
+[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="10_u4o75"]
+[ext_resource type="PackedScene" uid="uid://ch2wps0cdjx23" path="res://scenes/gametutorial.tscn" id="11_uwooq"]
+[ext_resource type="Texture2D" uid="uid://c37tjoi75t54n" path="res://assets/sprites/transitiontexture-export.png" id="12_u4o75"]
+[ext_resource type="Shader" uid="uid://cjsfihsdtu6sj" path="res://resources/shaders/puzzletranstion.gdshader" id="12_uwooq"]
+[ext_resource type="Texture2D" uid="uid://c51oi53ss3xek" path="res://assets/sprites/transitiontexture.png" id="14_shua7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xbee"]
+shader = ExtResource("4_4xbee")
+shader_parameter/progress = 0.0
+shader_parameter/starting = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwooq"]
+shader = ExtResource("12_uwooq")
+shader_parameter/luminance_cutoff = -0.00999999977648
+shader_parameter/invert = false
+shader_parameter/mask_texture = ExtResource("14_shua7")
+shader_parameter/display_texture = ExtResource("12_u4o75")
+shader_parameter/color_tint = Color(0.48169565, 0.813862, 7.70092e-07, 1)
+
+[sub_resource type="Animation" id="Animation_4xbee"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/starting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/LevelTranstion:material:shader_parameter/luminance_cutoff")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.00999999977648]
+}
+
+[sub_resource type="Animation" id="Animation_shua7"]
+resource_name = "level_transition"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/LevelTranstion:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -0.00999999977648, -0.00999999977648, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_qa3dx"]
+resource_name = "transition_animation_end"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/starting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_3vrna"]
+resource_name = "transition_animation_end_backwards"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/starting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_gs6kw"]
+resource_name = "transition_animation_start"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/starting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jyn1i"]
+resource_name = "transition_animation_start_backwards"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TranstionRect:material:shader_parameter/starting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qa3dx"]
+_data = {
+&"RESET": SubResource("Animation_4xbee"),
+&"level_transition": SubResource("Animation_shua7"),
+&"transition_animation_end": SubResource("Animation_qa3dx"),
+&"transition_animation_end_backwards": SubResource("Animation_3vrna"),
+&"transition_animation_start": SubResource("Animation_gs6kw"),
+&"transition_animation_start_backwards": SubResource("Animation_jyn1i")
+}
+
+[node name="LevelStructure" type="Node" unique_id=2117980476 node_paths=PackedStringArray("animation_player", "tutorial_manager")]
+script = ExtResource("1_7x0ca")
+level3d_scene = ExtResource("2_qa3dx")
+level2dArray = Array[PackedScene]([ExtResource("3_47jk1"), ExtResource("4_3vrna"), ExtResource("5_jyn1i"), ExtResource("6_4oixv")])
+animation_player = NodePath("AnimationPlayer")
+tutorial_manager = NodePath("CanvasLayer/TutorialManager")
+level_data = [false, false]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2100365135]
+
+[node name="TranstionRect" type="TextureRect" parent="CanvasLayer" unique_id=1790909515]
+modulate = Color(0.79446906, 0.4810506, 0.25748882, 1)
+z_index = 1
+material = SubResource("ShaderMaterial_4xbee")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_4xbee")
+stretch_mode = 1
+
+[node name="TutorialButton" type="Button" parent="CanvasLayer" unique_id=931770679]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1193.0
+offset_top = 11.0
+offset_right = -18.0
+offset_bottom = -645.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("9_4ggny")
+theme_override_font_sizes/font_size = 60
+text = "?"
+flat = true
+
+[node name="LevelTranstion" type="TextureRect" parent="CanvasLayer" unique_id=1616331785]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_uwooq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_right = -880.4923
+offset_bottom = -497.34058
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.2039433, 3.2039433)
+texture = ExtResource("12_u4o75")
+stretch_mode = 1
+
+[node name="TutorialManager" type="Node" parent="CanvasLayer" unique_id=75449722 node_paths=PackedStringArray("canvas")]
+script = ExtResource("10_u4o75")
+tutorial_scenes = Array[PackedScene]([ExtResource("11_uwooq")])
+auto_open = true
+auto_open_delay = 0.0
+canvas = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=45885617]
+libraries/ = SubResource("AnimationLibrary_qa3dx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=433331111]
+stream = ExtResource("6_gs6kw")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="button_down" from="CanvasLayer/TutorialButton" to="." method="_on_tutorial_button_button_down"]

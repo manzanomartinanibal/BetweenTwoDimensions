@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b87pi7pacg6xo"]
+
+[ext_resource type="Script" uid="uid://b6ci1gmx1diyi" path="res://scenes/elements/door_2d.gd" id="1_4kaem"]
+[ext_resource type="Texture2D" uid="uid://bmocpw5t4n4bh" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/door_closed_top.png" id="1_lxju2"]
+[ext_resource type="Texture2D" uid="uid://bjyokbk5nhujs" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/door_closed.png" id="2_4kaem"]
+[ext_resource type="Texture2D" uid="uid://2b0rrlnkw5u6" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/door_open_top.png" id="4_xc6mq"]
+[ext_resource type="Texture2D" uid="uid://ksfldf4ovah5" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Double/door_open.png" id="5_sp2tl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
+radius = 60.0
+height = 245.0
+
+[node name="Door2D" type="Node2D" unique_id=1429350388]
+script = ExtResource("1_4kaem")
+
+[node name="Doorclosed" type="Node2D" parent="." unique_id=1038617753]
+
+[node name="DoorClosedTop" type="Sprite2D" parent="Doorclosed" unique_id=1970526053]
+position = Vector2(0, -120)
+texture = ExtResource("1_lxju2")
+
+[node name="DoorClosed" type="Sprite2D" parent="Doorclosed" unique_id=419488828]
+texture = ExtResource("2_4kaem")
+
+[node name="DoorOpen" type="Node2D" parent="." unique_id=1162042406]
+visible = false
+
+[node name="DoorClosedTop2" type="Sprite2D" parent="DoorOpen" unique_id=397470049]
+position = Vector2(0, -120)
+texture = ExtResource("4_xc6mq")
+
+[node name="DoorClosed2" type="Sprite2D" parent="DoorOpen" unique_id=1254779036]
+texture = ExtResource("5_sp2tl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=897510542]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=994952101]
+position = Vector2(0, -60)
+shape = SubResource("CapsuleShape2D_yf5fn")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

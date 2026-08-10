@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ixnfwt2nambw"]
+
+[ext_resource type="Script" uid="uid://c3n6dui85xbv0" path="res://scripts/cubemap_generator.gd" id="1_s3u21"]
+
+[node name="Node" type="Node" unique_id=188242140]
+script = ExtResource("1_s3u21")

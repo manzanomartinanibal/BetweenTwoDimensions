@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://ew28ysf2v4gw"]
+
+[ext_resource type="PackedScene" uid="uid://dhli3dx2xirlh" path="res://scenes/levels/TestLevel3D.tscn" id="1_dd0lh"]
+[ext_resource type="PackedScene" uid="uid://ci22alxm8q20h" path="res://assets/kenney_platformer-kit/Models/GLB format/block-grass-large-tall.glb" id="2_bfxgj"]
+[ext_resource type="PackedScene" uid="uid://cokoudg0daaar" path="res://assets/kenney_platformer-kit/Models/GLB format/block-grass-overhang-large.glb" id="3_dywbp"]
+[ext_resource type="PackedScene" uid="uid://c7btrdajbpui" path="res://assets/kenney_platformer-kit/Models/GLB format/block-grass-large.glb" id="4_bfxgj"]
+[ext_resource type="PackedScene" uid="uid://b2i4x217yrupb" path="res://scenes/elements/door.tscn" id="5_1seuy"]
+[ext_resource type="PackedScene" uid="uid://b1leierpad1hw" path="res://scenes/elements/key.tscn" id="6_2r1tl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8a7m2"]
+size = Vector3(2.082125, 2, 2.082125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plydf"]
+size = Vector3(2.082125, 2, 2.082125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ntmo"]
+size = Vector3(2.082125, 1, 2.082125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nkeig"]
+size = Vector3(2.082125, 1, 2.082125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nfihu"]
+size = Vector3(2.082125, 1, 2.082125)
+
+[node name="TestLevel3d" unique_id=243787175 node_paths=PackedStringArray("finish_element") instance=ExtResource("1_dd0lh")]
+finish_element = NodePath("Door")
+
+[node name="player3D" parent="." index="0" unique_id=1047826593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1961358, 1.039032, -0.741)
+
+[node name="GridMap" parent="." index="1" unique_id=1490465948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+data = {
+"cells": PackedInt32Array(65535, 65535, 655401, 65535, 0, 655401, 0, 65535, 655401, 65534, 1, 655401, 65534, 0, 655401, 65534, 65535, 655401, 65534, 65534, 655401, 65535, 65534, 655401, 0, 65534, 655401, 1, 65534, 655401, 1, 0, 655401, 65535, 1, 655401, 65532, 3, 655401, 65533, 3, 655401, 65534, 3, 655401, 65535, 3, 655401, 0, 3, 655401, 0, 2, 655401, 1, 2, 655401, 65535, 65532, 655401, 65534, 65532, 655401, 65533, 65532, 655401, 65532, 65532, 655401, 3, 65532, 655401, 2, 65532, 655401, 1, 65532, 655401, 0, 65532, 655401, 3, 65533, 655401, 3, 65534, 655401, 3, 2, 655401, 65532, 2, 655401, 65532, 1, 655401, 65532, 0, 655401, 65532, 65535, 655401, 65532, 65534, 655401, 65532, 65533, 655401, 2, 65533, 655401, 2, 2, 655401, 2, 65534, 655401, 1, 65533, 655401, 0, 65533, 655401, 65534, 65533, 655401, 65533, 65533, 655401, 65533, 65534, 655401, 65533, 65535, 655401, 65533, 0, 655401, 65533, 1, 655401, 65533, 2, 655401, 65534, 2, 655401, 65535, 2, 655401, 65535, 65533, 655401, 3, 3, 655401, 2, 3, 655401, 1, 3, 655401, 0, 1, 655401, 1, 1, 655401, 2, 1, 655401, 3, 1, 655401, 3, 0, 655401, 2, 0, 655401, 0, 0, 655401, 1, 65535, 655401, 2, 65535, 655401, 3, 65535, 655401, 65528, 65528, 655401, 65528, 65529, 655401, 65528, 65530, 655401, 65528, 65531, 655401, 65528, 65532, 655401, 65528, 65533, 655401, 65528, 65534, 655401, 65528, 65535, 655401, 65528, 0, 655401, 65528, 1, 655401, 65528, 2, 655401, 65528, 3, 655401, 65528, 4, 655401, 65528, 5, 655401, 65528, 6, 655401, 65528, 7, 655401, 65529, 65528, 655401, 65529, 65529, 655401, 65529, 65530, 655401, 65529, 65531, 655401, 65529, 65532, 655401, 65529, 65533, 655401, 65529, 65534, 655401, 65529, 65535, 655401, 65529, 0, 655401, 65529, 1, 655401, 65529, 2, 655401, 65529, 3, 655401, 65529, 4, 655401, 65529, 5, 655401, 65529, 6, 655401, 65529, 7, 655401, 65530, 65528, 655401, 65530, 65529, 655401, 65530, 65530, 655401, 65530, 65531, 655401, 65530, 65532, 655401, 65530, 65533, 655401, 65530, 65534, 655401, 65530, 65535, 655401, 65530, 0, 655401, 65530, 1, 655401, 65530, 2, 655401, 65530, 3, 655401, 65530, 4, 655401, 65530, 5, 655401, 65530, 6, 655401, 65530, 7, 655401, 65531, 65528, 655401, 65531, 65529, 655401, 65531, 65530, 655401, 65531, 65531, 655401, 65531, 65532, 655401, 65531, 65533, 655401, 65531, 65534, 655401, 65531, 65535, 655401, 65531, 0, 655401, 65531, 1, 655401, 65531, 2, 655401, 65531, 3, 655401, 65531, 4, 655401, 65531, 5, 655401, 65531, 6, 655401, 65531, 7, 655401, 65532, 65528, 655401, 65532, 65529, 655401, 65532, 65530, 655401, 65532, 65531, 655401, 65532, 4, 655401, 65532, 5, 655401, 65532, 6, 655401, 65532, 7, 655401, 65533, 65528, 655401, 65533, 65529, 655401, 65533, 65530, 655401, 65533, 65531, 655401, 65533, 4, 655401, 65533, 5, 655401, 65533, 6, 655401, 65533, 7, 655401, 65534, 65528, 655401, 65534, 65529, 655401, 65534, 65530, 655401, 65534, 65531, 655401, 65534, 4, 655401, 65534, 5, 655401, 65534, 6, 655401, 65534, 7, 655401, 65535, 65528, 655401, 65535, 65529, 655401, 65535, 65530, 655401, 65535, 65531, 655401, 65535, 4, 655401, 65535, 5, 655401, 65535, 6, 655401, 65535, 7, 655401, 0, 65528, 655401, 0, 65529, 655401, 0, 65530, 655401, 0, 65531, 655401, 0, 4, 655401, 0, 5, 655401, 0, 6, 655401, 0, 7, 655401, 1, 65528, 655401, 1, 65529, 655401, 1, 65530, 655401, 1, 65531, 655401, 1, 4, 655401, 1, 5, 655401, 1, 6, 655401, 1, 7, 655401, 2, 65528, 655401, 2, 65529, 655401, 2, 65530, 655401, 2, 65531, 655401, 2, 4, 655401, 2, 5, 655401, 2, 6, 655401, 2, 7, 655401, 3, 65528, 655401, 3, 65529, 655401, 3, 65530, 655401, 3, 65531, 655401, 3, 4, 655401, 3, 5, 655401, 3, 6, 655401, 3, 7, 655401, 4, 65528, 655401, 4, 65529, 655401, 4, 65530, 655401, 4, 65531, 655401, 4, 65532, 655401, 4, 65533, 655401, 4, 65534, 655401, 4, 65535, 655401, 4, 0, 655401, 4, 1, 655401, 4, 2, 655401, 4, 3, 655401, 4, 4, 655401, 4, 5, 655401, 4, 6, 655401, 4, 7, 655401, 5, 65528, 655401, 5, 65529, 655401, 5, 65530, 655401, 5, 65531, 655401, 5, 65532, 655401, 5, 65533, 655401, 5, 65534, 655401, 5, 65535, 655401, 5, 0, 655401, 5, 1, 655401, 5, 2, 655401, 5, 3, 655401, 5, 4, 655401, 5, 5, 655401, 5, 6, 655401, 5, 7, 655401, 6, 65528, 655401, 6, 65529, 655401, 6, 65530, 655401, 6, 65531, 655401, 6, 65532, 655401, 6, 65533, 655401, 6, 65534, 655401, 6, 65535, 655401, 6, 0, 655401, 6, 1, 655401, 6, 2, 655401, 6, 3, 655401, 6, 4, 655401, 6, 5, 655401, 6, 6, 655401, 6, 7, 655401, 7, 65528, 655401, 7, 65529, 655401, 7, 65530, 655401, 7, 65531, 655401, 7, 65532, 655401, 7, 65533, 655401, 7, 65534, 655401, 7, 65535, 655401, 7, 0, 655401, 7, 1, 655401, 7, 2, 655401, 7, 3, 655401, 7, 4, 655401, 7, 5, 655401, 7, 6, 655401, 7, 7, 655401, 131065, 7, 1441906, 131064, 7, 655474, 131064, 6, 1048690, 65538, 5, 1048690, 65539, 4, 1441906, 65539, 5, 655474, 65538, 4, 1048690, 131068, 65528, 655470, 131069, 65528, 655470, 65536, 65533, 655470, 65537, 65533, 655464, 131064, 1, 1048709, 131064, 0, 133, 65543, 7, 1048680, 131064, 65531, 1048690, 131064, 65530, 114, 131065, 65530, 114, 65538, 65529, 133, 131065, 3, 113, 65537, 5, 113, 65541, 1, 113, 65542, 2, 113, 131066, 65530, 113, 131065, 65531, 113, 65541, 65529, 113, 131067, 7, 113, 262146, 5, 114, 262147, 5, 1441906, 262151, 0, 1441905, 262142, 65530, 1048709, 262140, 65531, 1048701, 262151, 65535, 1048686, 196600, 65535, 1441896, 196601, 0, 1441906)
+}
+metadata/_editor_floor_ = Vector3(0, 2, 0)
+
+[node name="block-grass-large-tall2" parent="LevelGeometry" parent_id_path=PackedInt32Array(1147571480) index="0" unique_id=2089454421 instance=ExtResource("2_bfxgj")]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 6.653676, 0.92644215, -0.44250488)
+
+[node name="block-grass-large-tall" parent="LevelGeometry/block-grass-large-tall2" index="0" unique_id=1375367586]
+transform = Transform3D(1, 0, 0, 0, 1.0190538, 0, 0, 0, 0.91059136, 0.36806488, 0, 0.3937626)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry/block-grass-large-tall2/block-grass-large-tall" index="0" unique_id=1644073050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/block-grass-large-tall2/block-grass-large-tall/StaticBody3D" index="0" unique_id=1276699187]
+shape = SubResource("BoxShape3D_8a7m2")
+
+[node name="block-grass-large-tall3" parent="LevelGeometry" parent_id_path=PackedInt32Array(1147571480) index="1" unique_id=1320104934 instance=ExtResource("2_bfxgj")]
+transform = Transform3D(1, 0, 0, 0, 1.5282362, 0, 0, 0, 1, 2.6121268, 0.92644215, 5.2726827)
+
+[node name="block-grass-large-tall" parent="LevelGeometry/block-grass-large-tall3" index="0" unique_id=1375367586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38766384, 0, 0.72161007)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry/block-grass-large-tall3/block-grass-large-tall" index="0" unique_id=1019303550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/block-grass-large-tall3/block-grass-large-tall/StaticBody3D" index="0" unique_id=1904571401]
+shape = SubResource("BoxShape3D_plydf")
+
+[node name="block-grass-overhang-large2" parent="LevelGeometry" parent_id_path=PackedInt32Array(1147571480) index="2" unique_id=313491155 instance=ExtResource("3_dywbp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6511097, 3.989696, -0.44250488)
+
+[node name="block-grass-overhang-large" parent="LevelGeometry/block-grass-overhang-large2" index="0" unique_id=1753201348]
+transform = Transform3D(1.0014794, 0, 0, 0, 1, 0, 0, 0, 0.91059136, 0.3472681, 0, 0.3937626)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry/block-grass-overhang-large2/block-grass-overhang-large" index="0" unique_id=1612604518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/block-grass-overhang-large2/block-grass-overhang-large/StaticBody3D" index="0" unique_id=1706731668]
+shape = SubResource("BoxShape3D_5ntmo")
+
+[node name="block-grass-overhang-large3" parent="LevelGeometry" parent_id_path=PackedInt32Array(1147571480) index="3" unique_id=85498358 instance=ExtResource("3_dywbp")]
+transform = Transform3D(1.4963784, 0, 0, 0, 1, 0, 0, 0, 1, -2.4867525, 1.982343, -6.7657695)
+
+[node name="block-grass-overhang-large" parent="LevelGeometry/block-grass-overhang-large3" index="0" unique_id=1753201348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8625866, 0, 0, 1.746)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry/block-grass-overhang-large3/block-grass-overhang-large" index="0" unique_id=1006667345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/block-grass-overhang-large3/block-grass-overhang-large/StaticBody3D" index="0" unique_id=320992788]
+shape = SubResource("BoxShape3D_nkeig")
+
+[node name="block-grass-large2" parent="LevelGeometry" parent_id_path=PackedInt32Array(1147571480) index="4" unique_id=1048549627 instance=ExtResource("4_bfxgj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.551, 1, -0.404)
+
+[node name="block-grass-large" parent="LevelGeometry/block-grass-large2" index="0" unique_id=1501884915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.91059136, -0.42469072, 0, 0.3937626)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry/block-grass-large2/block-grass-large" index="0" unique_id=423148279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/block-grass-large2/block-grass-large/StaticBody3D" index="0" unique_id=1494714407]
+shape = SubResource("BoxShape3D_nfihu")
+
+[node name="Door" parent="." index="6" unique_id=361675268 node_paths=PackedStringArray("key_object") instance=ExtResource("5_1seuy")]
+transform = Transform3D(1.718863, 0, -0.7782431, 0, 2.2790396, 0, 2.1302102, 0, 0.62796307, 4.791587, 0.9242511, -0.033053458)
+key_object = NodePath("../Key")
+
+[node name="Key" parent="." index="7" unique_id=1142683240 instance=ExtResource("6_2r1tl")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5.3194504, 5.0947294, -0.28051758)
+
+[editable path="player3D"]
+[editable path="player3D/character-oobi2"]
+[editable path="CameraRoot"]
+[editable path="LevelGeometry/block-grass-large-tall2"]
+[editable path="LevelGeometry/block-grass-large-tall3"]
+[editable path="LevelGeometry/block-grass-overhang-large2"]
+[editable path="LevelGeometry/block-grass-overhang-large3"]
+[editable path="LevelGeometry/block-grass-large2"]

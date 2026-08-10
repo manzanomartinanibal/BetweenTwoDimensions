@@ -1,0 +1,45 @@
+[gd_scene format=4 uid="uid://biss7ly3wmmvd"]
+
+[ext_resource type="PackedScene" uid="uid://btgsq4ngo5n26" path="res://scenes/character/player2D.tscn" id="1_ntvfc"]
+[ext_resource type="Script" uid="uid://dcortrfwu6vlt" path="res://scenes/levels/level2d_manager.gd" id="1_w3cen"]
+[ext_resource type="TileSet" uid="uid://cwlt2vdjtqqec" path="res://assets/tilemaps/world.tres" id="2_w3cen"]
+[ext_resource type="Texture2D" uid="uid://oicap1j2xpto" path="res://assets/kenney_new-platformer-pack-1.1/Sprites/Backgrounds/Double/background_clouds.png" id="3_biwee"]
+
+[node name="TestLevel2D" type="Node2D" unique_id=908197619 node_paths=PackedStringArray("player")]
+script = ExtResource("1_w3cen")
+player = NodePath("Player")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1220570391]
+position = Vector2(0, -53)
+scale = Vector2(0.78, 0.78)
+tile_map_data = PackedByteArray("AAAAAAAAAQACAAoAAAABAAAAAQACAAoAAAACAAAAAQACAAoAAAADAAAAAQACAAoAAAAEAAAAAQACAAoAAAAFAAAAAQACAAoAAAD6/wAAAQACAAoAAAD7/wAAAQACAAoAAAD8/wAAAQACAAoAAAD9/wAAAQACAAoAAAD+/wAAAQACAAoAAAD//wAAAQACAAoAAAD4/wAAAQABAAoAAAD5/wAAAQACAAoAAAAGAAAAAQACAAoAAAAHAAAAAQAFAAoAAAD3/wAAAQAIABEAAAD3////AQAIABEAAAD3//7/AQAIABEAAAD3//3/AQAIABEAAAD3//z/AQAIABEAAAD3//v/AQAIABEAAAD3//r/AQAIABEAAAAIAPr/AQAIABEAAAAIAPv/AQAIABEAAAAIAPz/AQAIABEAAAAIAP3/AQAIABEAAAAIAP7/AQAIABEAAAAIAP//AQAIABEAAAAIAAAAAQAIABEAAAAIAPj/AQAIABEAAAAIAPf/AQAIABEAAAAHAPf/AQAIABEAAAAGAPf/AQAIABEAAAAFAPf/AQAIABEAAAAEAPf/AQAIABEAAAADAPf/AQAIABEAAAACAPf/AQAIABEAAAABAPf/AQAIABEAAAAAAPf/AQAIABEAAAD///f/AQAIABEAAAD+//f/AQAIABEAAAD9//f/AQAIABEAAAD8//f/AQAIABEAAAD7//f/AQAIABEAAAD6//f/AQAIABEAAAD5//f/AQAIABEAAAD4//f/AQAIABEAAAD3//f/AQAIABEAAAD3//j/AQAIABEAAAD3//n/AQAIABEAAAA=")
+tile_set = ExtResource("2_w3cen")
+rendering_quadrant_size = 128
+
+[node name="Decoration" type="TileMapLayer" parent="." unique_id=296773551]
+position = Vector2(0, -53)
+scale = Vector2(0.78, 0.78)
+tile_map_data = PackedByteArray("AAD3/wAAAQAIABEAAAD3////AQAIABEAAAD3//7/AQAIABEAAAD3//3/AQAIABEAAAD3//z/AQAIABEAAAD3//v/AQAIABEAAAD3//r/AQAIABEAAAAIAPr/AQAIABEAAAAIAPv/AQAIABEAAAAIAPz/AQAIABEAAAAIAP3/AQAIABEAAAAIAP7/AQAIABEAAAAIAP//AQAIABEAAAAIAAAAAQAIABEAAAAIAPj/AQAIABEAAAAIAPf/AQAIABEAAAAHAPf/AQAIABEAAAAGAPf/AQAIABEAAAAFAPf/AQAIABEAAAAEAPf/AQAIABEAAAADAPf/AQAIABEAAAACAPf/AQAIABEAAAABAPf/AQAIABEAAAAAAPf/AQAIABEAAAD///f/AQAIABEAAAD+//f/AQAIABEAAAD9//f/AQAIABEAAAD8//f/AQAIABEAAAD7//f/AQAIABEAAAD6//f/AQAIABEAAAD5//f/AQAIABEAAAD4//f/AQAIABEAAAD3//f/AQAIABEAAAD3//j/AQAIABEAAAD3//n/AQAIABEAAAA=")
+tile_set = ExtResource("2_w3cen")
+rendering_quadrant_size = 128
+
+[node name="Player" parent="." unique_id=478077769 instance=ExtResource("1_ntvfc")]
+position = Vector2(0, -100)
+scale = Vector2(0.5, 0.5)
+
+[node name="Fondo" type="Node2D" parent="." unique_id=1937167397]
+z_index = -1
+
+[node name="BackgroundClouds" type="Sprite2D" parent="Fondo" unique_id=1148433297]
+position = Vector2(-508.00006, -367)
+scale = Vector2(1.9999999, 1.9999999)
+texture = ExtResource("3_biwee")
+
+[node name="BackgroundClouds2" type="Sprite2D" parent="Fondo" unique_id=170833299]
+position = Vector2(511.99982, -367)
+scale = Vector2(1.9999999, 1.9999999)
+texture = ExtResource("3_biwee")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1238444759]
+position = Vector2(0, -397)
+zoom = Vector2(0.795, 0.795)

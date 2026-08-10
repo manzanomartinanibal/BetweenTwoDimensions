@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://q2en3brcwoew"]
+
+[ext_resource type="PackedScene" uid="uid://du35fn3cqml6q" path="res://assets/kenney_platformer-kit/Models/GLB format/block-snow.glb" id="1_7h0kd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k6t24"]
+size = Vector3(1.0053945, 1, 1.0217519)
+
+[node name="Tiles" type="Node3D" unique_id=260992818]
+
+[node name="block-snow2" parent="." unique_id=1388184000 instance=ExtResource("1_7h0kd")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="block-snow2" unique_id=1469958230]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block-snow2/StaticBody3D" unique_id=279658981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007441044, 0.5, 0.008167028)
+shape = SubResource("BoxShape3D_k6t24")
+
+[editable path="block-snow2"]

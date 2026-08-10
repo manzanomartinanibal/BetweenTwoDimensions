@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dbghd5coi6iot"]
+
+[ext_resource type="Script" uid="uid://b81aj7ydkon1g" path="res://scenes/components/rotable_camera.gd" id="1_32sak"]
+[ext_resource type="AudioStream" uid="uid://gym04m2mywqd" path="res://assets/kenney_new-platformer-pack-1.1/Sounds/sfx_jump-high.ogg" id="2_6bjhj"]
+
+[node name="CameraRoot" type="Node3D" unique_id=2082698507]
+script = ExtResource("1_32sak")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=342712846]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1943714492]
+stream = ExtResource("2_6bjhj")

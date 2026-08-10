@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cvmrjd73isq13"
+path="res://.godot/imported/background_solid_sky_py.png-597cbef00c0ba80180137c2e5206d87c.image"
+
+[deps]
+
+source_file="res://assets/cubemap/background_solid_sky_py.png"
+dest_files=["res://.godot/imported/background_solid_sky_py.png-597cbef00c0ba80180137c2e5206d87c.image"]
+
+[params]
+

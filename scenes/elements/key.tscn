@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b1leierpad1hw"]
+
+[ext_resource type="PackedScene" uid="uid://c6ppvmqr78tax" path="res://assets/kenney_platformer-kit/Models/GLB format/key.glb" id="1_3bj54"]
+[ext_resource type="Script" uid="uid://ufpixqmckpec" path="res://scenes/elements/key.gd" id="1_wg4uf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cenly"]
+size = Vector3(0.38171768, 0.21715508, 0.0678586)
+
+[node name="Key" type="Node3D" unique_id=1142683240]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_wg4uf")
+
+[node name="key2" parent="." unique_id=774295991 instance=ExtResource("1_3bj54")]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2043279565]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1644984409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002005443, 0.110121936, 0)
+shape = SubResource("BoxShape3D_cenly")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="key2"]

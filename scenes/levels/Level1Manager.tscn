@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://2nibeslkntbp"]
+
+[ext_resource type="PackedScene" uid="uid://du5ybmpnrg403" path="res://scenes/levels/LevelStructure.tscn" id="1_qihw4"]
+
+[node name="LevelStructure" unique_id=2117980476 instance=ExtResource("1_qihw4")]
+next_level = "res://scenes/game_scene/gamefinishdemo.tscn"
+
+[node name="TranstionRect" parent="CanvasLayer" parent_id_path=PackedInt32Array(2100365135) index="0" unique_id=1790909515]
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" parent="." index="2" unique_id=433331111]
+process_mode = 3
