@@ -83,4 +83,4 @@ Third-party assets, fonts, and audio are credited in [ATTRIBUTION.md](ATTRIBUTIO
 
 ## License
 
-MIT — see [LICENSE.txt](LICENSE.txt).
+PolyForm Noncommercial License 1.0.0 — see [LICENSE.txt](LICENSE.txt).
